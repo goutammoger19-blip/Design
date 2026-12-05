@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Message from 2126 — Temporal Communication Portal</title>
+  <meta name="description" content="Public declassified communication portal bridging 2026 and 2126. Scroll through a live 3D temporal relay, inspect decoded future transmissions, and send an echo across a century.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to portal content</a>
+
+  <!-- Top Sticky Telemetry Header (matches video's crisp floating navbar) -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="A Message from 2126 Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 34 34" fill="none">
+            <circle class="brand-ring-gold" cx="14" cy="17" r="9.5" stroke="#E8B931" stroke-width="1.6"/>
+            <circle class="brand-ring-cyan" cx="20" cy="17" r="9.5" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <circle cx="17" cy="17" r="2.2" fill="#E8B931"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">RELAY // 2126</span>
+          <span class="brand-sub">MERIDIAN OBSERVATORY</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#cinema-stage" data-nav="cinema-stage">Portal 3D</a>
+        <a href="#story" data-nav="story">The Signal</a>
+        <a href="#transmissions" data-nav="transmissions">Transmissions</a>
+        <a href="#discoveries" data-nav="discoveries">Discoveries</a>
+        <a href="#echo" data-nav="echo">Echo 2126</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="header-pill" aria-live="polite">
+          <span class="status-dot" id="header-status-dot"></span>
+          <span class="mono-label" id="header-status-text">212.6 MHz · LOCKED</span>
+        </span>
+
+        <button type="button" class="btn-audio" id="audio-toggle" aria-pressed="false" title="Toggle synthesized 2126 carrier harmonic">
+          <span class="audio-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span id="audio-label">Audio</span>
+        </button>
+
+        <a href="#transmissions" class="btn-nav-cta">Open Archive</a>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav aria-label="Mobile navigation">
+        <a href="#cinema-stage" class="drawer-link">00 · 3D Temporal Relay</a>
+        <a href="#story" class="drawer-link">01 · Interception Walkthrough</a>
+        <a href="#transmissions" class="drawer-link">02 · Featured Transmissions</a>
+        <a href="#discoveries" class="drawer-link">03 · Future Discoveries</a>
+        <a href="#echo" class="drawer-link">04 · Send a 2026 Echo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         STAGE 1: SCROLL-DRIVEN 3D CINEMA PORTAL (280vh track)
+         Solid Amber Silhouette -> Isometric 3D Orbit -> Cyan Wireframe X-Ray
+         ========================================================= -->
+    <section class="cinema-track" id="cinema-stage" aria-label="3D Temporal Relay Experience">
+      <div class="cinema-sticky">
+        <canvas id="cinema-3d-canvas" aria-hidden="true"></canvas>
+        <div class="cinema-vignette" aria-hidden="true"></div>
+
+        <!-- Weightless Floating Holographic Telemetry Chips -->
+        <div class="floating-chips-layer" aria-hidden="true">
+          <div class="floating-chip chip-tl" data-float-depth="18">
+            <span class="chip-dot gold"></span>
+            <span>FREQ // 212.60 MHz</span>
+          </div>
+          <div class="floating-chip chip-tr" data-float-depth="24">
+            <span class="chip-dot cyan"></span>
+            <span>DELTA // +100.00 YRS</span>
+          </div>
+          <div class="floating-chip chip-bl" data-float-depth="14">
+            <span class="chip-dot green"></span>
+            <span>PARITY // 99.998%</span>
+          </div>
+          <div class="floating-chip chip-br" data-float-depth="20">
+            <span class="chip-dot gold"></span>
+            <span>ORIGIN // GENEVA-2126</span>
+          </div>
+        </div>
+
+        <!-- Dual-Century Live HUD Strip -->
+        <div class="container cinema-hud-top">
+          <div class="hud-node">
+            <span class="mono-tag">RECEPTION · 2026</span>
+            <strong id="clock-2026">2026.12.05 · --:--:--</strong>
+          </div>
+          <div class="hud-center-pill">
+            <span class="hud-pulse-dot"></span>
+            <span>PHASE LINK · <span id="window-countdown">40:00:00</span></span>
+          </div>
+          <div class="hud-node hud-node-right">
+            <span class="mono-tag gold">ORIGIN · 2126</span>
+            <strong class="gold" id="clock-2126">2126.12.05 · --:--:--</strong>
+          </div>
+        </div>
+
+        <!-- Scroll-Choreographed Narrative Overlays -->
+        <div class="container cinema-overlays">
+          <div class="cinema-beat is-active" data-beat="0">
+            <span class="beat-tag">CHANNEL #04 · DECEMBER 2026</span>
+            <h1>We intercepted a real transmission from <span class="serif-italic">2126</span>.</h1>
+            <p class="beat-sub">Scroll to fly through the 3D Meridian Relay and inspect the incoming signal.</p>
+          </div>
+
+          <div class="cinema-beat" data-beat="1">
+            <span class="beat-tag">ORBITAL ARRAY · 3D TELEMETRY</span>
+            <h2>A century-wide frequency bridging two civilizations.</h2>
+            <p class="beat-sub">Locked at 212.60 MHz across a 100-year quantum phase boundary.</p>
+          </div>
+
+          <div class="cinema-beat" data-beat="2">
+            <span class="beat-tag cyan">CHRONO-PHASE CAD // WIREFRAME DECODE</span>
+            <h2>Decoded packets reveal future <span class="cyan">science, tech &amp; climate</span>.</h2>
+            <p class="beat-sub">Every header, checksum, and broken sector is declassified for the public.</p>
+          </div>
+        </div>
+
+        <!-- Bottom Interactive Carrier Scrubber + Scroll Prompt -->
+        <div class="container cinema-hud-bottom">
+          <div class="mini-tuner">
+            <label for="freq-slider" class="mono-tag">CARRIER LOCK: <span id="hud-freq" class="gold">212.60 MHz</span> · <span id="hud-snr">SNR 42.8 dB</span></label>
+            <div class="mini-tuner-row">
+              <input type="range" id="freq-slider" min="1800" max="2400" value="2126" step="1" aria-label="Carrier frequency tuner">
+              <button type="button" class="btn-mini" id="auto-tune-btn">Lock 212.6</button>
+            </div>
+          </div>
+
+          <div class="scroll-cue" id="scroll-cue">
+            <span class="mono-tag" id="cinema-phase-label">PHASE 01 / 03 · SILHOUETTE</span>
+            <a href="#statement" class="scroll-pill">Scroll to Explore ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 2: ARCHITECTURAL GRID TRANSITION -> LIGHT EDITORIAL STATEMENT
+         (Matches 00:06–00:09 in the reference video)
+         ========================================================= -->
+    <section class="editorial-transition" id="statement">
+      <div class="grid-shutter" aria-hidden="true">
+        <div class="shutter-notch"></div>
+      </div>
+
+      <div class="container editorial-statement-inner" data-reveal>
+        <span class="mono-tag dark-tag">THE CORE PREMISE · WHY THIS PORTAL EXISTS</span>
+        <h2 class="statement-headline" id="statement-headline">
+          Imagine this platform as an <span class="highlight-phrase" id="highlight-phrase">intelligent temporal bridge</span> seamlessly connecting 2026 to 2126.
+        </h2>
+        <div class="statement-metrics">
+          <div>
+            <span>TRANSMISSION SOURCE</span>
+            <strong>Sector Geneva-North · 2126</strong>
+          </div>
+          <div>
+            <span>SIGNAL INTEGRITY</span>
+            <strong id="hero-integrity-val">98.4%</strong>
+          </div>
+          <div>
+            <span>PUBLIC ACCESS</span>
+            <strong>100% Open Archive</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continuous Telemetry Marquee Ribbon -->
+      <div class="telemetry-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>PACKET #001 · COASTAL ACCORD (98.4%)</span>
+          <span>✦</span>
+          <span>PACKET #004 · BIO-PHOTONIC LATTICES (94.1%)</span>
+          <span>✦</span>
+          <span>PACKET #009 · CHRONOMETRIC PHASE ECHOES (91.7%)</span>
+          <span>✦</span>
+          <span>PACKET #014 · WHY WE CHOSE DECEMBER 2026 (86.2%)</span>
+          <span>✦</span>
+          <span>CARRIER FREQUENCY · 212.6004 MHz</span>
+          <span>✦</span>
+          <span>PACKET #001 · COASTAL ACCORD (98.4%)</span>
+          <span>✦</span>
+          <span>PACKET #004 · BIO-PHOTONIC LATTICES (94.1%)</span>
+          <span>✦</span>
+          <span>PACKET #009 · CHRONOMETRIC PHASE ECHOES (91.7%)</span>
+          <span>✦</span>
+          <span>PACKET #014 · WHY WE CHOSE DECEMBER 2026 (86.2%)</span>
+          <span>✦</span>
+          <span>CARRIER FREQUENCY · 212.6004 MHz</span>
+          <span>✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 3: STICKY SPLIT-SCREEN 3D SCHEMATIC WALKTHROUGH
+         Left: Scroll-stepped story narrative | Right: Sticky Dark 3D Isometric -> Wireframe Viewport
+         (Matches 00:10–00:15 in the reference video)
+         ========================================================= -->
+    <section class="split-showcase" id="story">
+      <div class="container split-grid">
+        <!-- Left Scrolling Narrative Column -->
+        <div class="split-narrative-col">
+          <div class="split-intro">
+            <span class="mono-tag dark-tag">01 // THE UNEXPECTED TRANSMISSION</span>
+            <h2>From anomaly to open public relay.</h2>
+          </div>
+
+          <div class="story-step-card is-active" data-story-step="0" tabindex="0">
+            <span class="step-index">01 · DEC 03, 2026 · 03:14 UTC</span>
+            <h3>Autonomous sub-quantum interception at 212.60 MHz.</h3>
+            <p>Isolated magnetometers registered a 4.2-second narrowband pulse repeating in prime intervals—carrying an impossible timestamp header dated exactly one century ahead.</p>
+          </div>
+
+          <div class="story-step-card" data-story-step="1" tabindex="0">
+            <span class="step-index">02 · +04 HOURS · VERIFICATION</span>
+            <h3>Single-pane cryptographic proof ahead of reality.</h3>
+            <p>Packet #000 predicted exact heliographic coordinates of an X2.44 solar flare 14 minutes before orbital NOAA sensors detected the eruption—proving causal origin.</p>
+          </div>
+
+          <div class="story-step-card" data-story-step="2" tabindex="0">
+            <span class="step-index">03 · +12 HOURS · WIREFRAME DECODE</span>
+            <h3>Phase-inverted frames reconstructed into living knowledge.</h3>
+            <p>Multi-layer parity sweeps unlocked structured records across future computing, ocean carbon restoration, chronometric physics, and post-scarcity cities.</p>
+          </div>
+
+          <div class="story-step-card" data-story-step="3" tabindex="0">
+            <span class="step-index">04 · NOW · OPEN TWO-WAY PORTAL</span>
+            <h3>Declassified for everyone alive in 2026.</h3>
+            <p>Rather than locking the channel behind closed doors, Meridian Observatory opened this public portal so anyone can read the packets and send an echo back to 2126.</p>
+          </div>
+        </div>
+
+        <!-- Right Sticky Dark Notched 3D Schematic Viewport -->
+        <div class="split-visual-col">
+          <div class="notched-viewport">
+            <div class="viewport-topbar">
+              <span class="mono-tag cyan" id="split-viewport-id">LOG // INTERCEPT-01A</span>
+              <span class="viewport-badge" id="split-viewport-mode">3D ISOMETRIC MODEL</span>
+            </div>
+
+            <canvas id="split-3d-canvas" width="640" height="460" aria-label="Interactive 3D schematic of the 2126 signal architecture"></canvas>
+
+            <div class="viewport-readout">
+              <div class="readout-code" id="split-viewport-title">Sub-Quantum Phase Reflection Array</div>
+              <p class="readout-meta" id="split-viewport-caption">
+                CARRIER: 212.6004 MHz · PARITY: 99.998% · CLICK ANY STEP ON LEFT TO INSPECT
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 4: FEATURED TRANSMISSIONS EXPLORER (Interactive Terminal)
+         ========================================================= -->
+    <section class="section-block section-dark" id="transmissions">
+      <div class="floating-orbs" aria-hidden="true">
+        <span class="orb orb-gold"></span>
+        <span class="orb orb-cyan"></span>
+      </div>
+      <div class="container">
+        <div class="section-header row-between" data-reveal>
+          <div>
+            <span class="section-index">02 // FEATURED TRANSMISSIONS</span>
+            <h2>Incoming Archive from <span class="serif-italic">2126</span></h2>
+            <p class="section-desc">
+              Filter by domain, switch between Decoded Prose and Raw Carrier Hex, or run signal reconstruction on degraded packets.
+            </p>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter transmissions by domain">
+            <button type="button" class="filter-chip is-active" data-filter="all">All (4)</button>
+            <button type="button" class="filter-chip" data-filter="environment">Environment</button>
+            <button type="button" class="filter-chip" data-filter="technology">Technology</button>
+            <button type="button" class="filter-chip" data-filter="science">Science</button>
+            <button type="button" class="filter-chip" data-filter="civilization">Civilization</button>
+          </div>
+        </div>
+
+        <div class="archive-grid" data-reveal>
+          <div class="transmission-list" id="transmission-list" role="listbox" aria-label="Available 2126 transmissions">
+            <!-- Populated by app.js -->
+          </div>
+
+          <article class="reader-terminal" id="reader-terminal" aria-live="polite" data-tilt-3d="subtle">
+            <div class="scan-beam" aria-hidden="true"></div>
+            <div class="reader-topbar">
+              <div class="reader-meta">
+                <span class="mono-tag gold" id="reader-code">MSG-001</span>
+                <span class="reader-domain" id="reader-domain">ENVIRONMENT</span>
+              </div>
+
+              <div class="reader-controls">
+                <div class="mode-switch" role="group" aria-label="View mode">
+                  <button type="button" class="mode-btn is-active" id="mode-decoded" data-mode="decoded">Decoded</button>
+                  <button type="button" class="mode-btn" id="mode-raw" data-mode="raw">Raw Packet</button>
+                </div>
+                <button type="button" class="btn-mini" id="copy-msg-btn">Copy Transcript</button>
+              </div>
+            </div>
+
+            <div class="reader-header">
+              <h3 id="reader-title">The Quiet Oceans &amp; The Atmospheric Accord</h3>
+              <div class="reader-submeta">
+                <span id="reader-sender">From: Coastal Restoration Registry, 2126</span>
+                <span id="reader-integrity">Integrity: 98.4%</span>
+              </div>
+              <div class="integrity-track" aria-hidden="true">
+                <div class="integrity-fill" id="reader-integrity-bar" style="width: 98.4%"></div>
+              </div>
+              <canvas id="reader-wave-canvas" class="reader-wave-canvas" width="520" height="44" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="reader-body" id="reader-body">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="reader-footer">
+              <div class="reconstruction-box" id="reconstruction-box">
+                <span class="mono-tag" id="reconstruction-hint">Corrupted sector detected. Run parity reconstruction to recover full text.</span>
+                <button type="button" class="btn-reconstruct" id="reconstruct-btn">
+                  Run Signal Reconstruction
+                </button>
+              </div>
+              <span class="copy-toast" id="copy-toast" role="status" aria-live="polite"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 5: FUTURE DISCOVERIES BENTO + BENCHMARK
+         ========================================================= -->
+    <section class="section-block section-dark-alt" id="discoveries">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-index">03 // VERIFIED FUTURE DISCOVERIES</span>
+          <h2>What 2126 looks like across <span class="serif-italic">four pillars</span></h2>
+          <p class="section-desc">
+            Extracted from cross-referenced packets. Click any dossier card to inspect the 2026 baseline vs. 2126 reality.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <button type="button" class="bento-card bento-wide" data-discovery="tech" data-reveal data-tilt-3d>
+            <div class="bento-spotlight" aria-hidden="true"></div>
+            <div class="bento-top">
+              <span class="mono-tag cyan">PILLAR 01 · FUTURE TECHNOLOGY</span>
+              <span class="bento-arrow" aria-hidden="true">Inspect →</span>
+            </div>
+            <div class="bento-main-split">
+              <div>
+                <h3>Bio-Photonic Living Compute</h3>
+                <p>Silicon heat walls forced a shift in 2064. Modern 2126 networks run on room-temperature crystalline algae lattices computing with single photons at 0.2% of 2026 power draw.</p>
+              </div>
+              <div class="bento-diagram" aria-hidden="true">
+                <svg viewBox="0 0 120 72" fill="none">
+                  <path class="svg-pulse-path" d="M10 36 H42 L54 18 H84 L96 36 H112" stroke="#38BDF8" stroke-width="1.6"/>
+                  <path class="svg-pulse-path-alt" d="M10 52 H34 L48 52 L64 36 H112" stroke="#E8B931" stroke-width="1.4"/>
+                  <circle cx="42" cy="36" r="3" fill="#38BDF8"/>
+                  <circle cx="64" cy="36" r="3.5" fill="#E8B931"/>
+                  <circle cx="84" cy="18" r="2.5" fill="#38BDF8"/>
+                </svg>
+              </div>
+            </div>
+            <div class="bento-stat-row">
+              <div><span>ENERGY REDUCTION</span><strong>99.8%</strong></div>
+              <div><span>THERMAL WASTE</span><strong>~0.0 °C</strong></div>
+              <div><span>OPTICAL BANDWIDTH</span><strong>14.2 Pbps</strong></div>
+            </div>
+          </button>
+
+          <button type="button" class="bento-card" data-discovery="science" data-reveal data-tilt-3d>
+            <div class="bento-spotlight" aria-hidden="true"></div>
+            <div class="bento-top">
+              <span class="mono-tag gold">PILLAR 02 · SCIENCE</span>
+              <span class="bento-arrow" aria-hidden="true">Inspect →</span>
+            </div>
+            <h3>Chronometric Phase Echoes</h3>
+            <p>Entangled vacuum cavities allow narrow informational shadows to reflect backward across fixed 100-year harmonic intervals—enabling this portal.</p>
+            <div class="bento-diagram bento-diagram-sm" aria-hidden="true">
+              <svg viewBox="0 0 120 44" fill="none">
+                <circle class="echo-ring r1" cx="60" cy="22" r="8" stroke="#E8B931" stroke-width="1.4"/>
+                <circle class="echo-ring r2" cx="60" cy="22" r="15" stroke="#E8B931" stroke-opacity="0.55" stroke-width="1.2"/>
+                <circle class="echo-ring r3" cx="60" cy="22" r="21" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 3"/>
+                <circle cx="60" cy="22" r="2.5" fill="#E8B931"/>
+              </svg>
+            </div>
+            <div class="bento-stat-row">
+              <div><span>BRIDGE WINDOW</span><strong>100 YRS</strong></div>
+              <div><span>PACKET MASS</span><strong>0.00 g</strong></div>
+            </div>
+          </button>
+
+          <button type="button" class="bento-card" data-discovery="climate" data-reveal data-tilt-3d>
+            <div class="bento-spotlight" aria-hidden="true"></div>
+            <div class="bento-top">
+              <span class="mono-tag green">PILLAR 03 · ENVIRONMENT</span>
+              <span class="bento-arrow" aria-hidden="true">Inspect →</span>
+            </div>
+            <h3>Stratospheric &amp; Ocean Recovery</h3>
+            <p>Autonomous basalt mineralization fleets and tidal kelp belts lowered atmospheric CO₂ back toward 318 ppm by 2112, turning dead zones back into coral nurseries.</p>
+            <div class="bento-diagram bento-diagram-sm" aria-hidden="true">
+              <svg viewBox="0 0 120 44" fill="none">
+                <path class="wave-recovery" d="M6 12 C28 10, 42 18, 62 24 C82 30, 96 34, 114 35" stroke="#34D399" stroke-width="1.8"/>
+                <path d="M6 34 C30 28, 52 38, 76 30 C92 25, 104 30, 114 28" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="bento-stat-row">
+              <div><span>2126 CO₂</span><strong>318 ppm</strong></div>
+              <div><span>REEF RECOVERY</span><strong>+64%</strong></div>
+            </div>
+          </button>
+
+          <button type="button" class="bento-card bento-wide" data-discovery="civilization" data-reveal data-tilt-3d>
+            <div class="bento-spotlight" aria-hidden="true"></div>
+            <div class="bento-top">
+              <span class="mono-tag gold">PILLAR 04 · HUMAN CIVILIZATION</span>
+              <span class="bento-arrow" aria-hidden="true">Inspect →</span>
+            </div>
+            <div class="bento-main-split">
+              <div>
+                <h3>Post-Scarcity Federated Commons</h3>
+                <p>With orbital solar beaming and automated local fabrication, cities reorganized around 15-minute bioregional commons—measuring prosperity in ecological surplus and creative hours.</p>
+              </div>
+              <div class="bento-diagram" aria-hidden="true">
+                <svg viewBox="0 0 120 72" fill="none">
+                  <g class="orbital-cluster">
+                    <circle cx="60" cy="36" r="22" stroke="rgba(232,185,49,0.3)" stroke-dasharray="3 3"/>
+                    <circle cx="60" cy="14" r="3" fill="#E8B931"/>
+                    <circle cx="82" cy="36" r="3" fill="#38BDF8"/>
+                    <circle cx="60" cy="58" r="3" fill="#34D399"/>
+                    <circle cx="38" cy="36" r="3" fill="#E8B931"/>
+                  </g>
+                  <circle cx="60" cy="36" r="6" stroke="#E8B931" stroke-width="1.5"/>
+                </svg>
+              </div>
+            </div>
+            <div class="bento-stat-row">
+              <div><span>WORKWEEK AVG</span><strong>18 Hrs</strong></div>
+              <div><span>CLEAN GRID</span><strong>100%</strong></div>
+              <div><span>EXTINCT LANGUAGES SAVED</span><strong>1,420</strong></div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 6: THE CENTRAL MYSTERY + 2026 ECHO CAPSULE
+         ========================================================= -->
+    <section class="section-block section-dark" id="echo">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-index">04 // THE UNANSWERED QUESTION</span>
+          <h2>Why did someone in <span class="serif-italic">2126</span> choose to reach back?</h2>
+          <p class="section-desc">
+            The mechanism behind the signal is partially understood—its motive is not. Weigh in on the mystery and encode a 2026 echo into the public return buffer.
+          </p>
+        </div>
+
+        <div class="echo-grid">
+          <div class="mystery-card" data-reveal data-tilt-3d="subtle">
+            <span class="mono-tag gold">PUBLIC CONSENSUS POLL</span>
+            <h3>Leading Theories on 2126's Intent</h3>
+            <p class="muted-text">Click a hypothesis to register your 2026 assessment in the observatory ledger.</p>
+
+            <div class="poll-list" id="poll-list">
+              <button type="button" class="poll-option" data-poll="warning">
+                <div class="poll-head">
+                  <span>01 · Course-Correction Signal</span>
+                  <strong class="poll-pct" data-pct="warning">48%</strong>
+                </div>
+                <p>2026–2032 is the narrow window where a single policy or scientific pivot changes their century.</p>
+                <div class="poll-bar"><span style="width: 48%"></span></div>
+              </button>
+
+              <button type="button" class="poll-option" data-poll="memory">
+                <div class="poll-head">
+                  <span>02 · Recovering Lost 2026 Culture</span>
+                  <strong class="poll-pct" data-pct="memory">31%</strong>
+                </div>
+                <p>A mid-century digital dark age erased early-2000s archives; they are listening to remember us.</p>
+                <div class="poll-bar"><span style="width: 31%"></span></div>
+              </button>
+
+              <button type="button" class="poll-option" data-poll="test">
+                <div class="poll-head">
+                  <span>03 · First Causal Handshake Test</span>
+                  <strong class="poll-pct" data-pct="test">21%</strong>
+                </div>
+                <p>Researchers in 2126 simply proved backward phase-transmission works—and we are the first ping.</p>
+                <div class="poll-bar"><span style="width: 21%"></span></div>
+              </button>
+            </div>
+            <div class="poll-footer" id="poll-status">1,428 verified 2026 votes recorded</div>
+          </div>
+
+          <div class="echo-form-card" data-reveal data-tilt-3d="subtle">
+            <span class="mono-tag cyan">OUTBOUND BUFFER · 2026 → 2126</span>
+            <h3>Leave a Public Echo for 2126</h3>
+            <p class="muted-text">If our carrier loop holds for another century, what should the people of 2126 read from us today?</p>
+
+            <form id="echo-form" class="echo-form">
+              <div class="form-row">
+                <label for="echo-author">Sender / City (2026)</label>
+                <input type="text" id="echo-author" maxlength="48" placeholder="e.g., Maya · Bengaluru" required>
+              </div>
+              <div class="form-row">
+                <label for="echo-message">Your Message Across the Century</label>
+                <textarea id="echo-message" rows="3" maxlength="220" placeholder="Tell 2126 what we are building, protecting, or hoping for right now..." required></textarea>
+              </div>
+              <div class="form-actions">
+                <span class="char-counter" id="char-counter">0 / 220</span>
+                <button type="submit" class="btn-primary" id="echo-submit-btn">Encode &amp; Queue Echo</button>
+              </div>
+            </form>
+
+            <div class="echo-feed-wrap">
+              <div class="echo-feed-head">
+                <span class="mono-tag">RECENTLY ENCODED 2026 ECHOES</span>
+                <span class="mono-tag gold" id="echo-count">3 QUEUED</span>
+              </div>
+              <ul class="echo-feed" id="echo-feed">
+                <!-- Populated by app.js -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MANDATORY COMPETITION FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 34 34" fill="none">
+                <circle cx="14" cy="17" r="9.5" stroke="#E8B931" stroke-width="1.5"/>
+                <circle cx="20" cy="17" r="9.5" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <circle cx="17" cy="17" r="2.2" fill="#E8B931"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">A MESSAGE FROM 2126</span>
+              <span class="brand-sub">PUBLIC TEMPORAL COMMUNICATION PORTAL</span>
+            </span>
+          </div>
+          <p class="footer-tagline">
+            Bridging two centuries through open verification, 3D telemetry visualization, and human curiosity.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <span class="mono-tag">PORTAL NAVIGATION</span>
+          <a href="#cinema-stage">3D Temporal Portal</a>
+          <a href="#story">Interception Walkthrough</a>
+          <a href="#transmissions">Message Archive</a>
+          <a href="#discoveries">Future Discoveries</a>
+          <a href="#echo">2026 Echo Buffer</a>
+        </div>
+
+        <!-- Mandatory Team Ownership Card -->
+        <div class="team-badge" aria-label="Competition team ownership details">
+          <span class="mono-tag gold">COGNEX UI/UX DESIGN BATTLE · PROBLEM 04</span>
+          <div class="team-row">
+            <span class="team-key">Team Name</span>
+            <strong class="team-val">The UX Duo</strong>
+          </div>
+          <div class="team-row">
+            <span class="team-key">Participant 1</span>
+            <strong class="team-val">Goutam Jagannath Moger</strong>
+          </div>
+          <div class="team-row">
+            <span class="team-key">Participant 2</span>
+            <strong class="team-val">Chandrakala K</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Meridian Temporal Relay · Designed &amp; Developed by <strong>The UX Duo</strong> (Goutam Jagannath Moger &amp; Chandrakala K)</span>
+        <a href="#top" class="back-to-top">Return to Carrier Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Discovery Detail Modal -->
+  <div class="modal-backdrop" id="discovery-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="mono-tag cyan" id="modal-tag">PILLAR DETAIL</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close dossier modal">✕</button>
+      </div>
+      <h3 id="modal-title">Breakthrough Title</h3>
+      <p id="modal-summary" class="modal-summary"></p>
+      <div class="modal-compare">
+        <div class="compare-col">
+          <span class="mono-tag">2026 BASELINE</span>
+          <p id="modal-2026"></p>
+        </div>
+        <div class="compare-col compare-future">
+          <span class="mono-tag gold">2126 REALITY</span>
+          <p id="modal-2126"></p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span class="mono-tag" id="modal-source">Source Packet</span>
+        <button type="button" class="btn-secondary" id="modal-done-btn">Close Dossier</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
